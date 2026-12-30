@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead-Gen Math — what a local niche audience is worth · AX4 OSINT</title>
+<style>
+  :root { --bg:#0d1117; --fg:#e6edf3; --muted:#8b949e; --line:#30363d; --acc:#3fb950; --acc2:#58a6ff; --warn:#d29922; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:920px; margin:0 auto; padding:48px 22px 80px; }
+  header.top { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; gap:12px; }
+  h1 { font-size:42px; line-height:1.1; margin:40px 0 8px; letter-spacing:-.02em; }
+  h1 span { color:var(--acc); }
+  .lead { font-size:19px; max-width:780px; }
+  h2 { margin-top:48px; font-size:22px; border-top:1px solid var(--line); padding-top:28px; }
+  h3 { font-size:16px; margin:18px 0 6px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  code, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
+  .calc { border:1px solid var(--line); border-radius:10px; padding:20px; margin-top:18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
+  label { display:block; font-size:13px; color:var(--muted); margin-bottom:4px; }
+  input { width:100%; background:#0b0f14; color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:9px 11px; font-size:15px; }
+  .out { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:20px; }
+  .cell { border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .cell b { display:block; font-size:26px; color:var(--acc); }
+  .cell small { color:var(--muted); }
+  .note { color:var(--muted); font-size:14px; }
+  .cta { margin-top:44px; border:1px solid var(--acc); border-radius:10px; padding:22px; }
+  .cta b { color:var(--acc); }
+  a { color:var(--acc2); }
+  footer { margin-top:56px; color:var(--muted); font-size:13px; }
+  ul.tight, ol.tight { padding-left:20px; }
+  .pill { display:inline-block; padding:1px 8px; border:1px solid var(--line); border-radius:99px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span>AX4 OSINT</span><span>leadgen-math · 31 Dec 2026</span></header>
+
+  <h1>Lead-Gen <span>Math</span></h1>
+  <p class="lead">A Startup Ideas Podcast episode ("My n8n AI agent scrapes Google Maps and makes $$$",
+  James the Boring Marketer) makes a simple argument: don't open the <em>plumbing</em> business — own the
+  local audience for one high-ticket trade and sell the leads. Here is the arithmetic, with Queensland
+  licence numbers to show how crowded each niche actually is.</p>
+
+  <h2>The claim, in the episode's own numbers</h2>
+  <ul class="tight">
+    <li>Their mobile diesel business in the Carolinas runs <b>US$30,000/month</b>, average job <b>US$1,600</b>,
+      about <b>10 inbound calls a day</b> — more than they can service.</li>
+    <li>Operators already pay roughly <b>US$100–200 per qualified lead</b> (what a Google Ads click costs them).</li>
+    <li>So <b>200–300 leads a month</b> sold to one operator ≈ a <b>US$20–30k/month</b> media business — with no
+      trucks, no staff, no licence.</li>
+    <li>High-ticket niches named: retaining walls / hardscaping (US$3–5k a job), garage reorganisation
+      (a US$15k quote), closet redesign, smart-home install, irrigation.</li>
+    <li>You don't need to be the expert. <b>"You're not in the car-wrapping business, you're in the car
+      media business."</b></li>
+  </ul>
+
+  <h2>The calculator</h2>
+  <p>Change any field — the numbers follow. Defaults are the episode's own example.</p>
+  <div class="calc">
+    <div class="grid">
+      <div><label>Average job value (A$)</label><input id="job" type="number" value="1600" min="0" step="50"></div>
+      <div><label>Price per lead (A$)</label><input id="cpl" type="number" value="200" min="0" step="10"></div>
+      <div><label>Leads sold per month</label><input id="leads" type="number" value="250" min="0" step="10"></div>
+      <div><label>Your cost per lead (A$)</label><input id="cost" type="number" value="15" min="0" step="5"></div>
+    </div>
+    <div class="out">
+      <div class="cell"><b id="o1">—</b><small>monthly lead revenue</small></div>
+      <div class="cell"><b id="o2">—</b><small>monthly margin after lead costs</small></div>
+      <div class="cell"><b id="o3">—</b><small>operator's pipeline value (leads × job value)</small></div>
+      <div class="cell"><b id="o4">—</b><small>leads whose fees equal one average job</small></div>
+    </div>
+    <p class="note" id="o5"></p>
+    <p class="note">Rule of thumb from the episode: a lead is worth 5–10% of the job it produces, because
+    operators already pay that to Google Ads for a hot call. Above ~15% and the operator is losing money.</p>
+  </div>
+
+  <h2>How crowded is the niche? QLD licensed supply</h2>
+  <p>The half the episode gets from scraping Google Maps, taken instead from the public QBCC register
+  (227,704 licence rows, 208,261 with an address → 496 postcodes; see the
+  <a href="https://ax4consultants-lab.github.io/ax4-s1-boring-business-finder/">postcode explorer</a>).</p>
+  <table>
+    <tr><th>High-ticket niche (episode)</th><th>QBCC licence class</th><th class="n">Licensed in QLD</th></tr>
+    <tbody id="niches"></tbody>
+  </table>
+  <p class="note">More licensees = more operators who could buy leads, and more competition. A class with
+  thousands of licensees and one postcode with a handful of them is where the media play has room.</p>
+
+  <h2>The play, in six steps</h2>
+  <ol class="tight">
+    <li><b>Pick one niche in one city</b> — tier-2 city, not the capital. High job value, thin supply in the
+      register, unhappy reviews in Maps.</li>
+    <li><b>Count providers</b> — the postcode explorer above gives the register leg; Maps gives reviews,
+      review velocity, hours gaps.</li>
+    <li><b>Build the media asset</b> — a one-page local newsletter or directory for the niche (no app,
+      no account; a static page and a list).</li>
+    <li><b>Write issue 1 from the reviews</b> — the episode feeds review sentiment and pain points into an
+      AI workflow and gets topic, angle, subject lines out. Real words from real customers.</li>
+    <li><b>Sell the leads</b> — go to the operator with "I have the local audience, here are 20 qualified
+      enquiries, US$100–200 each", not "I'm an agency, hire me".</li>
+    <li><b>Only then</b> consider doing the work yourself — the audience funds the operation.</li>
+  </ol>
+  <p>A local page beats a national one: "if you narrow it down into a local niche… your competition is much
+  smaller."</p>
+
+  <div class="cta">
+    <b>Would you buy leads like this — or sell them?</b><br>
+    We are testing the demand side at A$0: if you operate a high-ticket trade in QLD (or want to own the
+    audience for one), say what you would pay per qualified lead, or what a monthly niche report is worth
+    to you, by
+    <a href="https://github.com/ax4consultants-lab/ax4-s1-leadgen-math/issues">opening an issue</a>.
+    Supply side: <a href="https://ax4consultants-lab.github.io/ax4-s1-boring-business-finder/">Boring
+    Business Finder (QLD)</a>.
+  </div>
+
+  <footer>
+    Episode: Startup Ideas Podcast, "My n8n AI agent scrapes Google Maps and makes $$$", 19 Sep 2025 (Greg
+    Isenberg with James, the Boring Marketer). Figures in USD are the episode's claims, not our measurements.
+    QLD licence counts: data.qld.gov.au QBCC licensed contractors register, snapshot 31 Dec 2026. Built by
+    AX4 OSINT. Estimates only — not financial advice.
+  </footer>
+</div>
+<script>
+const CLS = [["Hardscaping / retaining walls / landscaping","Structural Landscaping (Trade)",7376],
+  ["Garage, shed, carport, patio builds","Sheds, Carports, Garages, Patios and Similar Structures",5728],
+  ["Kitchen / bathroom / laundry renovation","Builder Restricted to Kitchen, Bathroom and Laundry Installation",2215],
+  ["Closets, cabinets, joinery fit-outs","Joinery",11300],
+  ["Air-con, refrigeration, mechanical services","Mechanical Services - Air-conditioning and Refrigeration - Occupational",3692],
+  ["Concreting / driveways","Concreting",5716],
+  ["Painting and decorating","Painting and Decorating",8147],
+  ["Carpentry (generalist)","Carpentry",31548]];
+const fmt = n => Math.round(n).toLocaleString('en-AU');
+document.getElementById('niches').innerHTML = CLS.map(([a,b,n])=>
+  `<tr><td>${a}</td><td class="mono">${b}</td><td class="n">${fmt(n)}</td></tr>`).join('');
+
+function calc(){
+  const job=+document.getElementById('job').value||0, cpl=+document.getElementById('cpl').value||0;
+  const leads=+document.getElementById('leads').value||0, cost=+document.getElementById('cost').value||0;
+  const rev=cpl*leads, margin=(cpl-cost)*leads, pipe=leads*job;
+  document.getElementById('o1').textContent='A$'+fmt(rev);
+  document.getElementById('o2').textContent='A$'+fmt(margin);
+  document.getElementById('o3').textContent='A$'+fmt(pipe);
+  document.getElementById('o4').textContent= cpl>0 ? fmt(Math.ceil(job/cpl))+' leads' : '—';
+  document.getElementById('o5').textContent = job>0 ? `Each lead sells for A$${fmt(cpl)} = ${(100*cpl/job).toFixed(1)}% of the average job (A$${fmt(job)}). ` +
+    (cpl/job>0.15 ? 'Above the 5–10% rule of thumb — check the operator still makes money.' : 'Inside the range an operator already pays Google Ads.') : '';
+}
+['job','cpl','leads','cost'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+calc();
+</script>
+</body>
+</html>
